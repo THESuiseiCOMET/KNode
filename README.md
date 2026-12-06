@@ -8,6 +8,12 @@
   <sub>简体中文 · <a href="docs/README/en/README.md">English</a></sub>
 </p>
 
+<p align="center">
+  <a href="https://github.com/THESuiseiCOMET/KNode/releases/latest"><img src="https://img.shields.io/github/v/release/THESuiseiCOMET/KNode?display_name=tag&amp;style=flat-square&amp;color=6e4bb7" alt="最新正式版" /></a>
+  <a href="https://thesuiseicomet.github.io/KNode/"><img src="https://img.shields.io/badge/platform-Windows%20x64-2563eb?style=flat-square" alt="Windows x64 下载" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-555?style=flat-square" alt="MIT 许可证" /></a>
+</p>
+
 KNode 是一款本地优先的 Windows 项目与知识整理工具。你可以用树视图拆解项目、归类资料，再切到图视图查看组件依赖、工作流程或知识关联。同一个节点可以在两种视图中使用。节点内部文件随项目保存在本地，关联的外部文件保留在原位置。
 
 ## 名称由来

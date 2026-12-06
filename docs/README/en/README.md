@@ -4,6 +4,12 @@
   <sub><a href="../../../README.md">简体中文</a> · English</sub>
 </p>
 
+<p align="center">
+  <a href="https://github.com/THESuiseiCOMET/KNode/releases/latest"><img src="https://img.shields.io/github/v/release/THESuiseiCOMET/KNode?display_name=tag&amp;style=flat-square&amp;color=6e4bb7" alt="Latest release" /></a>
+  <a href="https://thesuiseicomet.github.io/KNode/"><img src="https://img.shields.io/badge/platform-Windows%20x64-2563eb?style=flat-square" alt="Windows x64 download" /></a>
+  <a href="../../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-555?style=flat-square" alt="MIT License" /></a>
+</p>
+
 KNode is a local-first Windows app for organizing projects and knowledge. Use Tree View to break a project into tasks and organize your materials, then switch to Graph View to map dependencies, workflows, or connections between ideas. Both views use the same nodes. Internal node files are stored locally with the project, and linked external files stay in their original locations.
 
 ## Where the Name Comes From
