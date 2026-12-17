@@ -1,5 +1,5 @@
 mod app_settings;
-mod desktop_integration;
+mod project_dialog;
 mod startup;
 mod external_files;
 mod internal_files;
@@ -20,19 +20,9 @@ async fn create_project(
 ) -> Result<Option<OpenedProject>, String> {
     model::parse(&json)?;
     tauri::async_runtime::spawn_blocking(move || {
-        let selected = app
-            .dialog()
-            .file()
-            .set_title(if language.as_deref() == Some("en") {
-                "Select parent folder for new project"
-            } else {
-                "选择新项目的父目录"
-            })
-            .blocking_pick_folder();
-        let Some(selected) = selected else {
+        let Some(parent) = project_dialog::pick_parent(&app, language.as_deref() == Some("en"))? else {
             return Ok(None);
         };
-        let parent = selected.into_path().map_err(|e| e.to_string())?;
         project_io::create(&app.state::<ProjectStore>(), &parent, json).map(Some)
     })
     .await
@@ -448,7 +438,6 @@ pub fn run() {
         .manage(ProjectStore::default())
         .manage(window_state::WindowMemory::default())
         .setup(|app| {
-            desktop_integration::initialize(app)?;
             if let Some(window) = app.get_webview_window("main") {
                 window_state::initialize(app.handle(), &window)?;
             }
@@ -466,7 +455,6 @@ pub fn run() {
             updates_configured,
             startup::get_startup,
             startup::set_startup,
-            desktop_integration::set_tray_language,
             file_double_click_ms,
             import_node_folder,
             rename_node_file,

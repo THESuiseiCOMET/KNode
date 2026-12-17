@@ -4,7 +4,8 @@ it('KNode应用、安装/卸载图标使用同一ICO，覆盖所有Windows必需
   const config = JSON.parse(readFileSync('src-tauri/tauri.conf.json', 'utf8'))
   expect(config.productName).toBe('KNode')
   expect(config.identifier).toBe('com.foresteditor.desktop')
-  expect(config.version).toBe('0.1.0')
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+  expect(config.version).toBe(pkg.version)
   expect(config.bundle.icon).toContain('icons/icon.ico')
   expect(config.bundle.windows.nsis.installerIcon).toBe('icons/icon.ico')
   expect(config.bundle.windows.nsis.uninstallerIcon).toBe('icons/icon.ico')
@@ -47,6 +48,7 @@ it('Windows NSIS明确释放licenses目录，失败中止且卸载只移除已�
     '../licenses/Lucide-LICENSE.txt': 'licenses/Lucide-LICENSE.txt',
     '../licenses/Lucide-Vue-LICENSE.txt': 'licenses/Lucide-Vue-LICENSE.txt',
     '../licenses/Tauri-LICENSE-MIT.txt': 'licenses/Tauri-LICENSE-MIT.txt',
+    '../licenses/RUST-LICENSES.md': 'licenses/RUST-LICENSES.md',
     '../licenses/THIRD-PARTY-NOTICES.txt': 'licenses/THIRD-PARTY-NOTICES.txt',
   })
   expect(base.bundle.targets).toEqual(['nsis'])

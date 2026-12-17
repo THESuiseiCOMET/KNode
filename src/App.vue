@@ -13,8 +13,7 @@ import {
 import ForestCanvas from './canvas/ForestCanvas.vue'
 import SettingsDialog from './ui/SettingsDialog.vue'
 import { suppressBrowserMenu } from './ui/contextMenu'
-import { language, t } from './application/i18n'
-import { desktopPreferences } from './adapters/desktopPreferences'
+import { t } from './application/i18n'
 import TitleBar from './ui/TitleBar.vue'
 import Icon from './ui/Icon.vue'
 import ColorDisk from './ui/ColorDisk.vue'
@@ -1023,14 +1022,7 @@ function beforeUnload(event: BeforeUnloadEvent): void {
     event.returnValue = ''
   }
 }
-function syncTrayLanguage() {
-  void desktopPreferences
-    .trayLanguage(language.value)
-    .catch((e) => console.warn('Tray language update failed', e))
-}
-watch(language, syncTrayLanguage)
 onMounted(async () => {
-  syncTrayLanguage()
   media = window.matchMedia('(prefers-reduced-motion: reduce)')
   mediaChanged()
   media.addEventListener('change', mediaChanged)
